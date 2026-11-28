@@ -54,4 +54,13 @@ Las historias usan `schemaVersion: 2`; el formato completo está en `docs/CONTEN
 
 Toda historia termina igual: la penúltima escena es un repaso `ORDER` (“¿Recuerdas cómo pasó?”, 3–5 momentos con las ilustraciones de la propia historia) y la última, la reflexión `CHOICE`. El validador lo exige.
 
+## Juegos: retirados y variedad
+
+El validador también exige, para toda historia de esta rama:
+
+- **Sin juegos retirados:** `HOLD` sin `visual` (la barra que se carga), `DELIVER` (arrastrar a cada grupo), `TIMING` (el dial que gira), `SWIPE` sin `visual` y `COLLECT` sin `wrongItemImages`. Usa en su lugar `HOLD` con `SLING`, `SWIPE` con `TRACE`, `FIND`, `MEMORY`, `PUZZLE`, `CATCH`, `RHYTHM`, `SCRATCH`, o deja la escena solo para leer. La app los sigue mostrando porque historias ya publicadas en `main` los usan; si copias este validador a `main`, esas historias deben actualizarse primero.
+- **Cada juego una sola vez por historia** (sin contar el repaso `ORDER` y la reflexión `CHOICE` final) y **nunca el mismo juego en dos escenas seguidas**.
+
+`CATCH` y `RHYTHM` no arrancan solos: la app muestra “▶ ¡Empezar!” y solo al tocarlo empieza el juego. El detalle de cada juego está en `docs/JUEGOS_EXISTENTES.md` y `docs/CONTENT_GUIDE.md` del proyecto Android.
+
 En `main`, incrementa la versión del catálogo y de la historia en cada actualización. Si una historia usa una mecánica que solo existe a partir de cierta versión de la app, indica ese `versionCode` en `minAppVersion` de su entrada del catálogo: las apps anteriores la omiten en lugar de fallar. Consulta la guía incluida en el proyecto Android para las reglas editoriales y de licencias.

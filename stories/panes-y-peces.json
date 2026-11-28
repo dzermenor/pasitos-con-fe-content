@@ -64,17 +64,38 @@
     {
       "id": "prepara-cinco-porciones",
       "title": "Preparemos el reparto",
-      "text": "Los discípulos comenzaron a llevar el alimento a las personas que esperaban sentadas sobre la hierba. Acompañemos este momento preparando cinco porciones.",
+      "text": "Los discípulos comenzaron a llevar el alimento a las personas que esperaban sentadas sobre la hierba. Busca en el dibujo las canastas que ya llegaron a cada familia.",
       "image": "images/panes-y-peces/08-prepara-cinco-porciones.webp",
       "verse": {
         "text": "Los discípulos respondieron: —Pero no tenemos más que cinco panes y dos pescados.",
         "reference": "Mateo 14:17"
       },
       "interaction": {
-        "type": "COLLECT",
-        "count": 5,
-        "itemLabel": "porción de pan y pescado",
-        "itemImage": "images/panes-y-peces/item.webp"
+        "type": "FIND",
+        "itemLabel": "canastas",
+        "hint": "Toca las canastas que llegaron a cada familia",
+        "spots": [
+          {
+            "x": 0.24,
+            "y": 0.445,
+            "radius": 0.09
+          },
+          {
+            "x": 0.755,
+            "y": 0.46,
+            "radius": 0.09
+          },
+          {
+            "x": 0.25,
+            "y": 0.635,
+            "radius": 0.09
+          },
+          {
+            "x": 0.785,
+            "y": 0.63,
+            "radius": 0.09
+          }
+        ]
       }
     },
     {
@@ -85,15 +106,6 @@
       "verse": {
         "text": "Luego de ordenar que la gente se sentara sobre la hierba, Jesús tomó los cinco panes y los dos pescados, miró al cielo y dio gracias a Dios. Después partió los panes y se los dio a los discípulos, para que ellos los repartieran a la gente.",
         "reference": "Mateo 14:19"
-      },
-      "interaction": {
-        "type": "DELIVER",
-        "count": 5,
-        "itemLabel": "canasta de pan y pescado",
-        "itemImage": "images/panes-y-peces/item.webp",
-        "targetLabel": "Grupo",
-        "targetIcon": "👨‍👩‍👧",
-        "hint": "Arrastra la canasta a cada grupo"
       }
     },
     {

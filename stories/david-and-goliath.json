@@ -127,18 +127,11 @@
     },
     {
       "id": "launch",
-      "title": "Lanza la piedra",
+      "title": "La piedra vuela",
       "image": "images/david-and-goliath/10-launch.webp",
       "verse": {
         "text": "…y, sacando una piedra de su bolsa, disparó su honda y le pegó al filisteo en plena cara. La piedra se le clavó en la frente, y el filisteo cayó de cara al suelo.",
         "reference": "1 Samuel 17:49"
-      },
-      "interaction": {
-        "type": "TIMING",
-        "hint": "Toca cuando la piedra pase por la zona dorada",
-        "periodMillis": 1600,
-        "itemImage": "images/david-and-goliath/piedra-lisa-01.webp",
-        "wrongResponse": "David tiró la piedra con la honda y le dio al filisteo en la frente (1 Samuel 17:49)."
       }
     },
     {

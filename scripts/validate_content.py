@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Validate every story (schema 2) using only Python's standard library.
 
-Mirrors StoryContentValidator in the Android app: keep both in sync.
+Mirrors StoryContentValidator in the Android app: keep both in sync. The editorial rules for new
+content (retired mechanics and game variety) live only here: the app must keep playing stories
+already released with the older mechanics.
 """
 
 import json
@@ -265,6 +267,47 @@ def validate_interaction(interaction, prefix, errors):
         validate_new_game(kind, interaction, prefix, errors)
 
 
+def retired_reason(interaction):
+    """Basic mechanics retired for new content, or None.
+
+    The app still plays them, because stories already released on main use them, so this check
+    lives only here and never in the app's validator. A story that is created or reworked must use
+    the newer games instead.
+    """
+    kind = interaction.get("type")
+    if kind == "DELIVER":
+        return "DELIVER (dragging items to targets) is retired: use FIND on the illustration or a reading scene"
+    if kind == "TIMING":
+        return "TIMING (the circling dial) is retired: use HOLD with a SLING visual, RHYTHM or a reading scene"
+    if kind == "HOLD" and interaction.get("visual") is None:
+        return "HOLD without a SLING visual (the loading bar) is retired"
+    if kind == "SWIPE" and interaction.get("visual") is None:
+        return "SWIPE without a TRACE visual (the plain pill) is retired"
+    if kind == "COLLECT" and not interaction.get("wrongItemImages"):
+        return "COLLECT without wrong items (tap every item) is retired: add wrongItemImages or use FIND"
+    return None
+
+
+def validate_variety(label, scenes, errors):
+    """No game repeats in a story, and never two equal games in a row.
+
+    The penultimate ORDER review and the final CHOICE reflection are part of every story, so they
+    are left out of the count (a CHOICE quiz in the middle of the story still counts once).
+    """
+    kinds = [
+        scene["interaction"].get("type") if isinstance(scene.get("interaction"), dict) else None
+        for scene in scenes
+    ]
+    for index in range(1, len(kinds)):
+        if kinds[index] is not None and kinds[index] == kinds[index - 1]:
+            errors.append(f"{label}.scenes[{index}]: {kinds[index]} repeats the previous scene's game")
+    counted = kinds[:-2] if len(kinds) >= 2 else kinds
+    for kind in sorted({kind for kind in counted if kind is not None}):
+        uses = counted.count(kind)
+        if uses > 1:
+            errors.append(f"{label}: {kind} is used {uses} times; each game may appear only once per story")
+
+
 def is_activity(scene) -> bool:
     interaction = scene.get("interaction")
     return isinstance(interaction, dict) and interaction.get("type") != "CHOICE"
@@ -346,6 +389,11 @@ def validate_story(item, errors):
             kind = scene["interaction"].get("type") if isinstance(scene["interaction"], dict) else None
             if kind in ON_SCENE_IMAGE and not scene.get("image"):
                 errors.append(f"{prefix}: image is required for a {kind} interaction")
+            reason = retired_reason(scene["interaction"]) if kind else None
+            if reason:
+                errors.append(f"{prefix}: {reason}")
+
+    validate_variety(label, scenes, errors)
 
     # Older apps reject unknown mechanics, so the catalog must keep the story away from them.
     kinds = {scene["interaction"].get("type") for scene in scenes if isinstance(scene.get("interaction"), dict)}

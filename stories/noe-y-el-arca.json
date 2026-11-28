@@ -44,21 +44,8 @@
     {
       "id": "los-animales-llegan",
       "title": "Llegan los animales",
-      "text": "Animales de toda clase llegaron al arca de dos en dos: un macho y una hembra. Ayuda a Noé a guiar a estos animales hasta la entrada.",
-      "image": "images/noe-y-el-arca/04-los-animales-llegan.webp",
-      "interaction": {
-        "type": "COLLECT",
-        "count": 6,
-        "itemLabel": "animal",
-        "itemImages": [
-          "images/noe-y-el-arca/animal-01-oveja.webp",
-          "images/noe-y-el-arca/animal-02-elefante.webp",
-          "images/noe-y-el-arca/animal-03-jirafa.webp",
-          "images/noe-y-el-arca/animal-04-rinoceronte.webp",
-          "images/noe-y-el-arca/animal-05-cebra.webp",
-          "images/noe-y-el-arca/animal-06-capibara.webp"
-        ]
-      }
+      "text": "Animales de toda clase llegaron al arca de dos en dos: un macho y una hembra.",
+      "image": "images/noe-y-el-arca/04-los-animales-llegan.webp"
     },
     {
       "id": "entrar-en-el-arca",
@@ -105,16 +92,16 @@
     {
       "id": "dios-cuida-de-todos",
       "title": "Dios se acuerda de Noé",
-      "text": "Pasaron muchos días dentro del arca. La familia daba de comer a los animales y esperaba con paciencia. Dios no se olvidó de ellos. Ayuda a Noé a llenar el comedero.",
+      "text": "Pasaron muchos días dentro del arca. La familia daba de comer a los animales y esperaba con paciencia. Dios no se olvidó de ellos. Arma la escena para ver cómo cuidaban a los animales.",
       "image": "images/noe-y-el-arca/07-dios-cuida-de-todos.webp",
       "verse": {
         "text": "Entonces Dios se acordó de Noé y de todos los animales salvajes y domésticos que estaban con él en el barco…",
         "reference": "Génesis 8:1"
       },
       "interaction": {
-        "type": "HOLD",
-        "hint": "Mantén presionado y suelta en la zona dorada",
-        "durationMillis": 1800
+        "type": "PUZZLE",
+        "hint": "Arma la escena: toca dos piezas para cambiarlas de lugar",
+        "gridSize": 3
       }
     },
     {
