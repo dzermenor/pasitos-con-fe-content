@@ -45,7 +45,14 @@
       "id": "los-animales-llegan",
       "title": "Llegan los animales",
       "text": "Animales de toda clase llegaron al arca de dos en dos: un macho y una hembra.",
-      "image": "images/noe-y-el-arca/04-los-animales-llegan.webp"
+      "image": "images/noe-y-el-arca/04-los-animales-llegan.webp",
+      "interaction": {
+        "type": "RHYTHM",
+        "hint": "Toca al ritmo para que cada pareja suba al arca",
+        "count": 5,
+        "periodMillis": 1000,
+        "icon": "🐾"
+      }
     },
     {
       "id": "entrar-en-el-arca",
