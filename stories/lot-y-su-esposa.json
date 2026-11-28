@@ -158,10 +158,12 @@
       "image": "images/lot-y-su-esposa/13-llegaron-a-zoar.webp",
       "interaction": {
         "type": "RHYTHM",
-        "hint": "Toca al ritmo de sus pasos para llegar a Zoar",
+        "hint": "Toca las huellas cuando brillen para llegar a Zoar",
         "count": 6,
         "periodMillis": 900,
-        "icon": "👣"
+        "icon": "👣",
+        "walkers": ["👣", "👣", "👣", "👣", "👣", "👣"],
+        "goal": "🏘️"
       }
     },
     {

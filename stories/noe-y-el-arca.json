@@ -48,10 +48,12 @@
       "image": "images/noe-y-el-arca/04-los-animales-llegan.webp",
       "interaction": {
         "type": "RHYTHM",
-        "hint": "Toca al ritmo para que cada pareja suba al arca",
+        "hint": "Toca la huella cuando brille para que cada pareja suba al arca",
         "count": 5,
         "periodMillis": 1000,
-        "icon": "🐾"
+        "icon": "🐾",
+        "walkers": ["🦁🦁", "🦒🦒", "🐘🐘", "🦓🦓", "🐑🐑"],
+        "goal": "🚢"
       }
     },
     {
@@ -107,7 +109,7 @@
       },
       "interaction": {
         "type": "PUZZLE",
-        "hint": "Arma la escena: toca dos piezas para cambiarlas de lugar",
+        "hint": "Arma la escena: arrastra cada pieza a su lugar",
         "gridSize": 3
       }
     },

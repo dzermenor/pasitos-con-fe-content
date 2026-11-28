@@ -141,7 +141,7 @@
       "image": "images/david-and-goliath/11-victory.webp",
       "interaction": {
         "type": "PUZZLE",
-        "hint": "Arma la escena: toca dos piezas para cambiarlas de lugar",
+        "hint": "Arma la escena: arrastra cada pieza a su lugar",
         "gridSize": 3
       }
     },
