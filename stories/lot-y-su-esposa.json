@@ -139,7 +139,14 @@
       "id": "llegaron-a-zoar",
       "title": "Llegaron a Zoar",
       "text": "Le permitieron ir. Lot llegó a Zoar cuando el sol empezaba a salir.",
-      "image": "images/lot-y-su-esposa/13-llegaron-a-zoar.webp"
+      "image": "images/lot-y-su-esposa/13-llegaron-a-zoar.webp",
+      "interaction": {
+        "type": "RHYTHM",
+        "hint": "Toca al ritmo de sus pasos para llegar a Zoar",
+        "count": 6,
+        "periodMillis": 900,
+        "icon": "👣"
+      }
     },
     {
       "id": "la-destruccion",
@@ -158,6 +165,34 @@
       "title": "La columna de sal",
       "text": "Se convirtió en una columna de sal. Lot y sus hijas siguieron adelante.",
       "image": "images/lot-y-su-esposa/16-la-columna-de-sal.webp"
+    },
+    {
+      "id": "recuerda-la-historia",
+      "title": "¿Recuerdas cómo pasó?",
+      "text": "Lot y su familia escucharon la advertencia de Dios. Vamos a recordar lo que pasó.",
+      "image": "images/lot-y-su-esposa/01-cover.webp",
+      "interaction": {
+        "type": "ORDER",
+        "hint": "Toca los dibujos en el orden en que pasaron",
+        "steps": [
+          {
+            "label": "Lot se va a vivir a la ciudad",
+            "image": "images/lot-y-su-esposa/03-una-nueva-ciudad.webp"
+          },
+          {
+            "label": "Llegan dos visitantes",
+            "image": "images/lot-y-su-esposa/06-dos-visitantes.webp"
+          },
+          {
+            "label": "Salen de prisa de la ciudad",
+            "image": "images/lot-y-su-esposa/10-era-hora-de-salir.webp"
+          },
+          {
+            "label": "Llegan a Zoar",
+            "image": "images/lot-y-su-esposa/13-llegaron-a-zoar.webp"
+          }
+        ]
+      }
     },
     {
       "id": "un-nuevo-camino",

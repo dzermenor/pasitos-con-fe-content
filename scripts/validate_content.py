@@ -25,10 +25,70 @@ INTERACTION_MIN_APP_VERSION = {
     "CHOICE": 1,
     "FIND": 3,
     "ORDER": 3,
+    "MEMORY": 3,
+    "PUZZLE": 3,
+    "CATCH": 3,
+    "RHYTHM": 3,
+    "SCRATCH": 3,
 }
+# Games played on the scene's own illustration, which must therefore have one.
+ON_SCENE_IMAGE = {"FIND", "PUZZLE", "SCRATCH"}
 MAX_ORDER_STEPS = 5
 MIN_ORDER_STEPS = 3
 SPOT_RADIUS_RANGE = (0.03, 0.25)
+MEMORY_CARDS = (2, 6)
+PUZZLE_GRID = (2, 3)
+MAX_CATCH = 8
+FALL_MILLIS = (1200, 6000)
+RHYTHM_COUNT = (2, 10)
+BEAT_MILLIS = (500, 2000)
+
+
+def in_range(value, bounds) -> bool:
+    low, high = bounds
+    return isinstance(value, int) and not isinstance(value, bool) and low <= value <= high
+
+
+def validate_cards(cards, label, prefix, errors):
+    labels = [card.get("label") for card in cards]
+    if any(not text for text in labels):
+        errors.append(f"{prefix}: {label} require a label")
+    # Labels name each card for screen readers, so two equal ones could not be told apart.
+    if len(labels) != len(set(labels)):
+        errors.append(f"{prefix}: {label} labels must be unique")
+    for i, card in enumerate(cards):
+        validate_asset(card.get("image"), f"{prefix}.{label}[{i}].image", errors)
+
+
+def validate_new_game(kind, interaction, prefix, errors):
+    if not interaction.get("hint"):
+        errors.append(f"{prefix}: {kind} hint is required")
+    if kind == "MEMORY":
+        cards = interaction.get("cards") or []
+        if not MEMORY_CARDS[0] <= len(cards) <= MEMORY_CARDS[1]:
+            errors.append(f"{prefix}: MEMORY cards needs between {MEMORY_CARDS[0]} and {MEMORY_CARDS[1]} cards")
+        validate_cards(cards, "cards", prefix, errors)
+    elif kind == "PUZZLE":
+        grid = interaction.get("gridSize")
+        if grid is not None and not in_range(grid, PUZZLE_GRID):
+            errors.append(f"{prefix}: PUZZLE gridSize must be between {PUZZLE_GRID[0]} and {PUZZLE_GRID[1]}")
+    elif kind == "CATCH":
+        if not interaction.get("itemLabel"):
+            errors.append(f"{prefix}: CATCH itemLabel is required")
+        if not in_range(interaction.get("count"), (1, MAX_CATCH)):
+            errors.append(f"{prefix}: CATCH count must be between 1 and {MAX_CATCH}")
+        fall = interaction.get("fallMillis")
+        if fall is not None and not in_range(fall, FALL_MILLIS):
+            errors.append(f"{prefix}: CATCH fallMillis must be between {FALL_MILLIS[0]} and {FALL_MILLIS[1]}")
+        validate_asset(interaction.get("itemImage"), f"{prefix}.itemImage", errors)
+        for i, image in enumerate(interaction.get("itemImages") or []):
+            validate_asset(image, f"{prefix}.itemImages[{i}]", errors)
+    elif kind == "RHYTHM":
+        if not in_range(interaction.get("count"), RHYTHM_COUNT):
+            errors.append(f"{prefix}: RHYTHM count must be between {RHYTHM_COUNT[0]} and {RHYTHM_COUNT[1]}")
+        period = interaction.get("periodMillis")
+        if period is not None and not in_range(period, BEAT_MILLIS):
+            errors.append(f"{prefix}: RHYTHM periodMillis must be between {BEAT_MILLIS[0]} and {BEAT_MILLIS[1]}")
 
 
 def is_number(value) -> bool:
@@ -166,6 +226,8 @@ def validate_interaction(interaction, prefix, errors):
         validate_find(interaction, prefix, errors)
     elif kind == "ORDER":
         validate_order(interaction, prefix, errors)
+    elif kind in ("MEMORY", "PUZZLE", "CATCH", "RHYTHM", "SCRATCH"):
+        validate_new_game(kind, interaction, prefix, errors)
 
 
 def is_activity(scene) -> bool:
@@ -224,6 +286,10 @@ def validate_story(item, errors):
     last_interaction = scenes[-1].get("interaction") or {}
     if last_interaction.get("type") != "CHOICE":
         errors.append(f"{label}: last scene must be a CHOICE reflection")
+    # Every story reviews what happened, in order, right before the final reflection.
+    review = (scenes[-2].get("interaction") or {}) if len(scenes) >= 2 else {}
+    if review.get("type") != "ORDER":
+        errors.append(f"{label}: the scene before the final reflection must be an ORDER review of the story")
 
     first_activity = next((index for index, scene in enumerate(scenes) if is_activity(scene)), None)
     if first_activity is not None:
@@ -242,9 +308,9 @@ def validate_story(item, errors):
         validate_asset(scene.get("image"), f"{prefix}.image", errors)
         if scene.get("interaction") is not None:
             validate_interaction(scene["interaction"], prefix, errors)
-            # FIND is played on the scene's own illustration.
-            if isinstance(scene["interaction"], dict) and scene["interaction"].get("type") == "FIND" and not scene.get("image"):
-                errors.append(f"{prefix}: image is required for a FIND interaction")
+            kind = scene["interaction"].get("type") if isinstance(scene["interaction"], dict) else None
+            if kind in ON_SCENE_IMAGE and not scene.get("image"):
+                errors.append(f"{prefix}: image is required for a {kind} interaction")
 
     # Older apps reject unknown mechanics, so the catalog must keep the story away from them.
     kinds = {scene["interaction"].get("type") for scene in scenes if isinstance(scene.get("interaction"), dict)}

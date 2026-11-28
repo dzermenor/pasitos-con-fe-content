@@ -52,4 +52,6 @@ Usa rutas relativas en `coverImage`, `image` e `interaction.itemImage`. Ejemplo:
 
 Las historias usan `schemaVersion: 2`; el formato completo está en `docs/CONTENT_GUIDE.md` del proyecto Android.
 
+Toda historia termina igual: la penúltima escena es un repaso `ORDER` (“¿Recuerdas cómo pasó?”, 3–5 momentos con las ilustraciones de la propia historia) y la última, la reflexión `CHOICE`. El validador lo exige.
+
 En `main`, incrementa la versión del catálogo y de la historia en cada actualización. Si una historia usa una mecánica que solo existe a partir de cierta versión de la app, indica ese `versionCode` en `minAppVersion` de su entrada del catálogo: las apps anteriores la omiten en lugar de fallar. Consulta la guía incluida en el proyecto Android para las reglas editoriales y de licencias.

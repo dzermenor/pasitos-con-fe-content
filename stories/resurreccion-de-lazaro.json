@@ -101,7 +101,39 @@
       "id": "lazaro-sale",
       "title": "¡Lázaro salió vivo!",
       "text": "Lázaro salió de la tumba, todavía envuelto en las telas con las que lo habían sepultado. Jesús pidió que se las quitaran.",
-      "image": "images/resurreccion-de-lazaro/14-lazaro-sale.webp"
+      "image": "images/resurreccion-de-lazaro/14-lazaro-sale.webp",
+      "interaction": {
+        "type": "SCRATCH",
+        "hint": "Frota la imagen con el dedo para descubrir qué pasó"
+      }
+    },
+    {
+      "id": "recuerda-la-historia",
+      "title": "¿Recuerdas cómo pasó?",
+      "text": "Jesús mostró que Él es la resurrección y la vida. Vamos a recordar lo que pasó.",
+      "image": "images/resurreccion-de-lazaro/01-cover.webp",
+      "interaction": {
+        "type": "ORDER",
+        "hint": "Toca los dibujos en el orden en que pasaron",
+        "steps": [
+          {
+            "label": "Lázaro se enferma",
+            "image": "images/resurreccion-de-lazaro/02-enfermedad.webp"
+          },
+          {
+            "label": "Marta sale al encuentro de Jesús",
+            "image": "images/resurreccion-de-lazaro/06-marta-encuentra-a-jesus.webp"
+          },
+          {
+            "label": "Quitan la piedra de la tumba",
+            "image": "images/resurreccion-de-lazaro/10-correr-la-piedra.webp"
+          },
+          {
+            "label": "¡Lázaro sale vivo!",
+            "image": "images/resurreccion-de-lazaro/14-lazaro-sale.webp"
+          }
+        ]
+      }
     },
     {
       "id": "reencuentro",

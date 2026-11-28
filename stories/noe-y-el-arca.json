@@ -65,6 +65,28 @@
       "title": "Todos a salvo",
       "text": "Noé entró al arca con su esposa, sus tres hijos y las esposas de ellos. Detrás entraron los animales. Cuando todos estuvieron adentro, Dios mismo cerró la puerta.",
       "image": "images/noe-y-el-arca/05-entrar-en-el-arca.webp",
+      "interaction": {
+        "type": "MEMORY",
+        "hint": "Entraron de dos en dos: encuentra las parejas",
+        "cards": [
+          {
+            "label": "Ovejas",
+            "image": "images/noe-y-el-arca/animal-01-oveja.webp"
+          },
+          {
+            "label": "Elefantes",
+            "image": "images/noe-y-el-arca/animal-02-elefante.webp"
+          },
+          {
+            "label": "Jirafas",
+            "image": "images/noe-y-el-arca/animal-03-jirafa.webp"
+          },
+          {
+            "label": "Cebras",
+            "image": "images/noe-y-el-arca/animal-05-cebra.webp"
+          }
+        ]
+      },
       "verse": {
         "text": "Entraron en el barco por parejas—macho y hembra—tal como Dios había ordenado a Noé.",
         "reference": "Génesis 7:9"
