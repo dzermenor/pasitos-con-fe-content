@@ -60,6 +60,39 @@ def validate_cards(cards, label, prefix, errors):
         validate_asset(card.get("image"), f"{prefix}.{label}[{i}].image", errors)
 
 
+MAX_TRACE_POINTS = 16
+TRACE_TOLERANCE = (0.03, 0.2)
+
+
+def validate_visual(visual, kind, prefix, errors):
+    """HOLD and SWIPE may be played on the illustration: a SLING or a TRACE."""
+    label = f"{prefix}.visual"
+    if not isinstance(visual, dict):
+        errors.append(f"{label} must be an object")
+        return
+    points = [p for p in (visual.get("anchor"), visual.get("target")) if p is not None] + (visual.get("path") or [])
+    if any(not (is_number(p.get("x")) and is_number(p.get("y")) and 0 <= p["x"] <= 1 and 0 <= p["y"] <= 1) for p in points):
+        errors.append(f"{label} points must have x and y between 0 and 1")
+    validate_asset(visual.get("itemImage"), f"{label}.itemImage", errors)
+    validate_asset(visual.get("afterImage"), f"{label}.afterImage", errors)
+    if visual.get("kind") == "SLING":
+        if kind != "HOLD":
+            errors.append(f"{label}: SLING only works with HOLD")
+        if visual.get("anchor") is None or visual.get("target") is None:
+            errors.append(f"{label}: SLING requires anchor and target")
+    elif visual.get("kind") == "TRACE":
+        if kind != "SWIPE":
+            errors.append(f"{label}: TRACE only works with SWIPE")
+        if not 2 <= len(visual.get("path") or []) <= MAX_TRACE_POINTS:
+            errors.append(f"{label}: TRACE path needs between 2 and {MAX_TRACE_POINTS} points")
+        tolerance = visual.get("tolerance")
+        low, high = TRACE_TOLERANCE
+        if tolerance is not None and not (is_number(tolerance) and low <= tolerance <= high):
+            errors.append(f"{label}: TRACE tolerance must be between {low} and {high}")
+    else:
+        errors.append(f"{label}: unknown kind {visual.get('kind')!r}")
+
+
 def validate_new_game(kind, interaction, prefix, errors):
     if not interaction.get("hint"):
         errors.append(f"{prefix}: {kind} hint is required")
@@ -197,6 +230,8 @@ def validate_interaction(interaction, prefix, errors):
     elif kind in ("HOLD", "SWIPE"):
         if not interaction.get("hint"):
             errors.append(f"{prefix}: {kind} hint is required")
+        if interaction.get("visual") is not None:
+            validate_visual(interaction["visual"], kind, prefix, errors)
         duration = interaction.get("durationMillis")
         if kind == "HOLD" and duration is not None and not (isinstance(duration, int) and 500 <= duration <= 5000):
             errors.append(f"{prefix}: HOLD durationMillis must be between 500 and 5000")

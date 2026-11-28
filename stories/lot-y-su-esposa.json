@@ -99,7 +99,8 @@
       "image": "images/lot-y-su-esposa/11-no-miren-atras.webp",
       "interaction": {
         "type": "SWIPE",
-        "hint": "Desliza para huir sin mirar atrás"
+        "hint": "Sigue el camino con el dedo, sin mirar atrás",
+        "visual": {"kind": "TRACE", "path": [{"x": 0.2, "y": 0.78}, {"x": 0.5, "y": 0.74}, {"x": 0.78, "y": 0.64}, {"x": 0.92, "y": 0.45}, {"x": 0.9, "y": 0.3}]}
       }
     },
     {

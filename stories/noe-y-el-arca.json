@@ -138,7 +138,8 @@
       },
       "interaction": {
         "type": "SWIPE",
-        "hint": "Desliza para acompañar el vuelo de la paloma"
+        "hint": "Sigue con el dedo el vuelo de la paloma",
+        "visual": {"kind": "TRACE", "path": [{"x": 0.62, "y": 0.3}, {"x": 0.74, "y": 0.2}, {"x": 0.88, "y": 0.25}, {"x": 0.84, "y": 0.42}]}
       }
     },
     {

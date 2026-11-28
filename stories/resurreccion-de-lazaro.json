@@ -76,7 +76,8 @@
       "image": "images/resurreccion-de-lazaro/10-correr-la-piedra.webp",
       "interaction": {
         "type": "SWIPE",
-        "hint": "Desliza para ayudar a correr la piedra"
+        "hint": "Empuja la piedra con el dedo para quitarla de la entrada",
+        "visual": {"kind": "TRACE", "path": [{"x": 0.7, "y": 0.55}, {"x": 0.82, "y": 0.48}, {"x": 0.94, "y": 0.42}], "tolerance": 0.1}
       }
     },
     {
