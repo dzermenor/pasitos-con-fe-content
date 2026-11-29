@@ -73,12 +73,7 @@
       "id": "correr-la-piedra",
       "title": "Frente a la tumba",
       "text": "Lázaro estaba sepultado en una cueva cerrada con una piedra. Jesús pidió a las personas que la movieran.",
-      "image": "images/resurreccion-de-lazaro/10-correr-la-piedra.webp",
-      "interaction": {
-        "type": "SWIPE",
-        "hint": "Empuja la piedra con el dedo para quitarla de la entrada",
-        "visual": {"kind": "TRACE", "path": [{"x": 0.7, "y": 0.55}, {"x": 0.82, "y": 0.48}, {"x": 0.94, "y": 0.42}], "tolerance": 0.1}
-      }
+      "image": "images/resurreccion-de-lazaro/10-correr-la-piedra.webp"
     },
     {
       "id": "marta-tiene-una-duda",

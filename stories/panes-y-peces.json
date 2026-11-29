@@ -64,27 +64,11 @@
     {
       "id": "prepara-cinco-porciones",
       "title": "Preparemos el reparto",
-      "text": "Los discípulos comenzaron a llevar el alimento a las personas que esperaban sentadas sobre la hierba. Busca en el dibujo a las 4 familias que ya recibieron su canasta.",
+      "text": "Los discípulos comenzaron a llevar el alimento a las personas que esperaban sentadas sobre la hierba. Cada familia recibió su canasta con pan y pescado.",
       "image": "images/panes-y-peces/08-prepara-cinco-porciones.webp",
       "verse": {
         "text": "Los discípulos respondieron: —Pero no tenemos más que cinco panes y dos pescados.",
         "reference": "Mateo 14:17"
-      },
-      "interaction": {
-        "type": "FIND",
-        "itemLabel": "familias",
-        "hint": "Toca a las 4 familias que recibieron su canasta",
-        "spots": [
-          {"x": 0.24, "y": 0.445, "radius": 0.09, "area": {"left": 0.0, "top": 0.287, "right": 0.385, "bottom": 0.505}, "label": "Familia 1", "icon": "🧺"},
-          {"x": 0.755, "y": 0.46, "radius": 0.09, "area": {"left": 0.607, "top": 0.27, "right": 1.0, "bottom": 0.49}, "label": "Familia 2", "icon": "🧺"},
-          {"x": 0.25, "y": 0.635, "radius": 0.09, "area": {"left": 0.0, "top": 0.45, "right": 0.385, "bottom": 0.66}, "label": "Familia 3", "icon": "🧺"},
-          {"x": 0.785, "y": 0.63, "radius": 0.09, "area": {"left": 0.63, "top": 0.49, "right": 1.0, "bottom": 0.67}, "label": "Familia 4", "icon": "🧺"}
-        ],
-        "decoys": [
-          {"x": 0.25, "y": 0.26, "radius": 0.07, "response": "🧺 Esa canasta todavía va en camino… busca a las familias que ya recibieron la suya"},
-          {"x": 0.48, "y": 0.283, "radius": 0.07, "response": "🧺 Esa canasta todavía va en camino… busca a las familias que ya recibieron la suya"},
-          {"x": 0.6, "y": 0.31, "radius": 0.07, "response": "🧺 Esa canasta todavía va en camino… busca a las familias que ya recibieron la suya"}
-        ]
       }
     },
     {

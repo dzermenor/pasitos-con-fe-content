@@ -315,16 +315,18 @@ def retired_reason(interaction):
     the newer games instead.
     """
     kind = interaction.get("type")
+    if kind == "FIND":
+        return "FIND (tap things on the illustration) was removed: nobody understood it at first and taps failed"
+    if kind == "SWIPE":
+        return "SWIPE is retired: the plain pill is abstract and the traced path (TRACE) was removed after testing"
     if kind == "DELIVER":
-        return "DELIVER (dragging items to targets) is retired: use FIND on the illustration or a reading scene"
+        return "DELIVER (dragging items to targets) is retired: use CATCH, MEMORY, PUZZLE or a reading scene"
     if kind == "TIMING":
         return "TIMING (the circling dial) is retired: use HOLD with a SLING visual, RHYTHM or a reading scene"
     if kind == "HOLD" and interaction.get("visual") is None:
         return "HOLD without a SLING visual (the loading bar) is retired"
-    if kind == "SWIPE" and interaction.get("visual") is None:
-        return "SWIPE without a TRACE visual (the plain pill) is retired"
     if kind == "COLLECT" and not interaction.get("wrongItemImages"):
-        return "COLLECT without wrong items (tap every item) is retired: add wrongItemImages or use FIND"
+        return "COLLECT without wrong items (tap every item) is retired: add wrongItemImages or use another game"
     return None
 
 

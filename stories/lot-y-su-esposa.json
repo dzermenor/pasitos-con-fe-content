@@ -74,21 +74,6 @@
       "verse": {
         "text": "los ángeles lo agarraron de la mano",
         "reference": "Génesis 19:16"
-      },
-      "interaction": {
-        "type": "FIND",
-        "itemLabel": "Familia de Lot",
-        "hint": "Toca a cada uno de la familia de Lot para tomarlos de la mano",
-        "spots": [
-          {"x": 0.295, "y": 0.3, "radius": 0.07, "area": {"left": 0.19, "top": 0.19, "right": 0.375, "bottom": 0.7}, "label": "Lot", "icon": "🧔"},
-          {"x": 0.455, "y": 0.32, "radius": 0.07, "area": {"left": 0.38, "top": 0.2, "right": 0.525, "bottom": 0.7}, "label": "Su esposa", "icon": "👩"},
-          {"x": 0.6, "y": 0.33, "radius": 0.065, "area": {"left": 0.53, "top": 0.22, "right": 0.655, "bottom": 0.7}, "label": "Hija mayor", "icon": "👧"},
-          {"x": 0.72, "y": 0.345, "radius": 0.065, "area": {"left": 0.66, "top": 0.24, "right": 0.79, "bottom": 0.7}, "label": "Hija menor", "icon": "👧"}
-        ],
-        "decoys": [
-          {"x": 0.14, "y": 0.27, "radius": 0.08, "area": {"left": 0.0, "top": 0.18, "right": 0.185, "bottom": 0.7}, "label": "Ángel", "icon": "😇", "response": "😇 Es un ángel que los guía… busca a la familia de Lot"},
-          {"x": 0.87, "y": 0.27, "radius": 0.08, "area": {"left": 0.8, "top": 0.18, "right": 1.0, "bottom": 0.7}, "label": "Ángel", "icon": "😇", "response": "😇 Es un ángel que los guía… busca a la familia de Lot"}
-        ]
       }
     },
     {
@@ -99,12 +84,7 @@
         "text": "¡No miren hacia atrás, ni se detengan en el valle!",
         "reference": "Génesis 19:17"
       },
-      "image": "images/lot-y-su-esposa/11-no-miren-atras.webp",
-      "interaction": {
-        "type": "SWIPE",
-        "hint": "Sigue el camino con el dedo, sin mirar atrás",
-        "visual": {"kind": "TRACE", "path": [{"x": 0.2, "y": 0.78}, {"x": 0.5, "y": 0.74}, {"x": 0.78, "y": 0.64}, {"x": 0.92, "y": 0.45}, {"x": 0.9, "y": 0.3}]}
-      }
+      "image": "images/lot-y-su-esposa/11-no-miren-atras.webp"
     },
     {
       "id": "una-ciudad-cercana",
