@@ -109,12 +109,27 @@
     {
       "id": "una-ciudad-cercana",
       "title": "Una ciudad cercana",
-      "text": "Lot temía no llegar a las montañas. Pidió ir a una pequeña ciudad cercana. ¿A qué ciudad pidió ir Lot?",
+      "text": "Lot temía no llegar a las montañas. Pidió ir a Zoar, una pequeña ciudad cercana, y se lo permitieron.",
       "image": "images/lot-y-su-esposa/12-una-ciudad-cercana.webp",
       "verse": {
         "text": "aquí cerca hay una ciudad pequeña",
         "reference": "Génesis 19:20"
       },
+      "interaction": {
+        "type": "RHYTHM",
+        "hint": "Toca las huellas cuando brillen para que Lot y sus hijas lleguen a Zoar",
+        "count": 3,
+        "periodMillis": 900,
+        "icon": "👣",
+        "walkers": ["🧔", "👧", "👧"],
+        "goal": "🏘️"
+      }
+    },
+    {
+      "id": "llegaron-a-zoar",
+      "title": "A salvo",
+      "text": "Lot y sus hijas llegaron a la ciudad cuando el sol empezaba a salir. ¿A qué ciudad pidió ir Lot?",
+      "image": "images/lot-y-su-esposa/13-llegaron-a-zoar.webp",
       "interaction": {
         "type": "CHOICE",
         "options": [
@@ -137,21 +152,6 @@
         "correctOptionId": "zoar",
         "response": "Lot pidió ir a Zoar, una pequeña ciudad cercana.",
         "incorrectResponse": "Ese no fue el lugar que pidió. Lot habló de una ciudad pequeña y cercana (Génesis 19:20)."
-      }
-    },
-    {
-      "id": "llegaron-a-zoar",
-      "title": "Llegaron a Zoar",
-      "text": "Le permitieron ir. Lot llegó a Zoar cuando el sol empezaba a salir.",
-      "image": "images/lot-y-su-esposa/13-llegaron-a-zoar.webp",
-      "interaction": {
-        "type": "RHYTHM",
-        "hint": "Toca las huellas cuando brillen para que Lot y sus hijas lleguen a Zoar",
-        "count": 3,
-        "periodMillis": 900,
-        "icon": "👣",
-        "walkers": ["🧔", "👧", "👧"],
-        "goal": "🏘️"
       }
     },
     {
