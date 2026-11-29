@@ -141,6 +141,8 @@ def validate_new_game(kind, interaction, prefix, errors):
                 errors.append(f"{prefix}: COUNT questions[{i}].answer must be one of its options")
             validate_asset(question.get("image"), f"{prefix}.questions[{i}].image", errors)
     elif kind == "TRUE_FALSE":
+        if not interaction.get("wrongResponse"):
+            errors.append(f"{prefix}: TRUE_FALSE wrongResponse is required")
         statements = interaction.get("statements") or []
         if not 2 <= len(statements) <= 5:
             errors.append(f"{prefix}: TRUE_FALSE statements needs between 2 and 5")
