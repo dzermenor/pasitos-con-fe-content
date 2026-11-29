@@ -165,14 +165,14 @@
         "hint": "Toca 5 animales que salen del arca, los que tú quieras",
         "count": 5,
         "spots": [
-          {"x": 0.13, "y": 0.22, "radius": 0.09, "label": "Elefantes", "icon": "🐘"},
-          {"x": 0.4, "y": 0.183, "radius": 0.07, "label": "Jirafas", "icon": "🦒"},
-          {"x": 0.27, "y": 0.287, "radius": 0.07, "label": "Cebras", "icon": "🦓"},
-          {"x": 0.43, "y": 0.257, "radius": 0.055, "label": "Venados", "icon": "🦌"},
-          {"x": 0.12, "y": 0.376, "radius": 0.09, "label": "Leones", "icon": "🦁"},
-          {"x": 0.69, "y": 0.31, "radius": 0.07, "label": "Vacas", "icon": "🐄"},
-          {"x": 0.9, "y": 0.57, "radius": 0.08, "label": "Ovejas", "icon": "🐑"},
-          {"x": 0.86, "y": 0.07, "radius": 0.07, "label": "Palomas", "icon": "🕊️"}
+          {"x": 0.13, "y": 0.22, "radius": 0.09, "area": {"left": 0.0, "top": 0.15, "right": 0.32, "bottom": 0.31}, "label": "Elefantes", "icon": "🐘"},
+          {"x": 0.4, "y": 0.183, "radius": 0.07, "area": {"left": 0.32, "top": 0.13, "right": 0.47, "bottom": 0.245}, "label": "Jirafas", "icon": "🦒"},
+          {"x": 0.27, "y": 0.287, "radius": 0.07, "area": {"left": 0.195, "top": 0.237, "right": 0.35, "bottom": 0.33}, "label": "Cebras", "icon": "🦓"},
+          {"x": 0.43, "y": 0.257, "radius": 0.055, "area": {"left": 0.37, "top": 0.215, "right": 0.5, "bottom": 0.3}, "label": "Venados", "icon": "🦌"},
+          {"x": 0.12, "y": 0.376, "radius": 0.09, "area": {"left": 0.0, "top": 0.296, "right": 0.27, "bottom": 0.49}, "label": "Leones", "icon": "🦁"},
+          {"x": 0.69, "y": 0.31, "radius": 0.07, "area": {"left": 0.605, "top": 0.266, "right": 0.8, "bottom": 0.35}, "label": "Vacas", "icon": "🐄"},
+          {"x": 0.9, "y": 0.57, "radius": 0.08, "area": {"left": 0.81, "top": 0.52, "right": 1.0, "bottom": 0.64}, "label": "Ovejas", "icon": "🐑"},
+          {"x": 0.86, "y": 0.07, "radius": 0.07, "area": {"left": 0.8, "top": 0.02, "right": 1.0, "bottom": 0.185}, "label": "Palomas", "icon": "🕊️"}
         ]
       },
       "verse": {

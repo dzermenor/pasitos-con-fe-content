@@ -166,6 +166,11 @@ def validate_find(interaction, prefix, errors):
             low, high = SPOT_RADIUS_RANGE
             if radius is not None and not (is_number(radius) and low <= radius <= high):
                 errors.append(f"{prefix}: FIND {group}[{i}].radius must be between {low} and {high}")
+            area = spot.get("area")
+            if area is not None:
+                values = [area.get(k) for k in ("left", "top", "right", "bottom")]
+                if not (all(is_number(v) and 0 <= v <= 1 for v in values) and values[0] < values[2] and values[1] < values[3]):
+                    errors.append(f"{prefix}: FIND {group}[{i}].area needs 0..1 values with left < right and top < bottom")
     for i, decoy in enumerate(decoys):
         if not decoy.get("response"):
             errors.append(f"{prefix}: FIND decoys[{i}].response is required")
