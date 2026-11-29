@@ -73,28 +73,17 @@
       "interaction": {
         "type": "FIND",
         "itemLabel": "canastas",
-        "hint": "Toca las canastas que llegaron a cada familia",
+        "hint": "Toca las canastas que ya llegaron a cada familia",
         "spots": [
-          {
-            "x": 0.24,
-            "y": 0.445,
-            "radius": 0.09
-          },
-          {
-            "x": 0.755,
-            "y": 0.46,
-            "radius": 0.09
-          },
-          {
-            "x": 0.25,
-            "y": 0.635,
-            "radius": 0.09
-          },
-          {
-            "x": 0.785,
-            "y": 0.63,
-            "radius": 0.09
-          }
+          {"x": 0.24, "y": 0.445, "radius": 0.09},
+          {"x": 0.755, "y": 0.46, "radius": 0.09},
+          {"x": 0.25, "y": 0.635, "radius": 0.09},
+          {"x": 0.785, "y": 0.63, "radius": 0.09}
+        ],
+        "decoys": [
+          {"x": 0.25, "y": 0.26, "radius": 0.07, "response": "🧺 Esa canasta todavía va en camino… busca las que ya llegaron a una familia"},
+          {"x": 0.48, "y": 0.283, "radius": 0.07, "response": "🧺 Esa canasta todavía va en camino… busca las que ya llegaron a una familia"},
+          {"x": 0.6, "y": 0.31, "radius": 0.07, "response": "🧺 Esa canasta todavía va en camino… busca las que ya llegaron a una familia"}
         ]
       }
     },

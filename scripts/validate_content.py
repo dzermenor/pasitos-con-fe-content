@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_VERSION = 2
 MIN_READING_SCENES = 2
 MAX_ITEMS = 6
+# A busy picture (every animal leaving the ark) may hold more things to find than a row of items.
+MAX_SPOTS = 12
 MAX_WRONG_ITEMS = 4
 # App versionCode that first shipped each mechanic. When a release adds one, add it here
 # with the new versionCode: stories using it must then declare that minAppVersion.
@@ -143,16 +145,35 @@ def validate_find(interaction, prefix, errors):
         if not interaction.get(field):
             errors.append(f"{prefix}: FIND {field} is required")
     spots = interaction.get("spots") or []
-    if not 1 <= len(spots) <= MAX_ITEMS:
-        errors.append(f"{prefix}: FIND spots needs between 1 and {MAX_ITEMS} spots")
-    for i, spot in enumerate(spots):
-        x, y = spot.get("x"), spot.get("y")
-        if not (is_number(x) and is_number(y) and 0 <= x <= 1 and 0 <= y <= 1):
-            errors.append(f"{prefix}: FIND spots[{i}] x and y must be between 0 and 1")
-        radius = spot.get("radius")
-        low, high = SPOT_RADIUS_RANGE
-        if radius is not None and not (is_number(radius) and low <= radius <= high):
-            errors.append(f"{prefix}: FIND spots[{i}].radius must be between {low} and {high}")
+    decoys = interaction.get("decoys") or []
+    if not 1 <= len(spots) <= MAX_SPOTS:
+        errors.append(f"{prefix}: FIND spots needs between 1 and {MAX_SPOTS} spots")
+    if len(decoys) > MAX_SPOTS:
+        errors.append(f"{prefix}: FIND decoys allows at most {MAX_SPOTS}")
+    for group, places in (("spots", spots), ("decoys", decoys)):
+        for i, spot in enumerate(places):
+            x, y = spot.get("x"), spot.get("y")
+            if not (is_number(x) and is_number(y) and 0 <= x <= 1 and 0 <= y <= 1):
+                errors.append(f"{prefix}: FIND {group}[{i}] x and y must be between 0 and 1")
+            radius = spot.get("radius")
+            low, high = SPOT_RADIUS_RANGE
+            if radius is not None and not (is_number(radius) and low <= radius <= high):
+                errors.append(f"{prefix}: FIND {group}[{i}].radius must be between {low} and {high}")
+    for i, decoy in enumerate(decoys):
+        if not decoy.get("response"):
+            errors.append(f"{prefix}: FIND decoys[{i}].response is required")
+    count = interaction.get("count")
+    if count is not None and not (isinstance(count, int) and 1 <= count <= len(spots)):
+        errors.append(f"{prefix}: FIND count must be between 1 and the number of spots")
+    # The child must be able to tell what counts: name every spot (the "Busca" list), let any
+    # `count` of many spots do (every animal is valid), or answer the look-alikes with decoys.
+    all_named = bool(spots) and all(spot.get("label") for spot in spots)
+    some_of_many = count is not None and count < len(spots)
+    if not (all_named or some_of_many or decoys):
+        errors.append(
+            f"{prefix}: FIND must make clear what counts: give every spot a label (Busca list), "
+            "ask for a count smaller than the spots (any of them), or add decoys with a response"
+        )
 
 
 def validate_order(interaction, prefix, errors):

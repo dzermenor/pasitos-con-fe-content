@@ -78,28 +78,16 @@
       "interaction": {
         "type": "FIND",
         "itemLabel": "Familia de Lot",
-        "hint": "Toca a Lot, a su esposa y a sus dos hijas para tomarlos de la mano",
+        "hint": "Toca a cada uno de la familia de Lot para tomarlos de la mano",
         "spots": [
-          {
-            "x": 0.295,
-            "y": 0.3,
-            "radius": 0.07
-          },
-          {
-            "x": 0.455,
-            "y": 0.32,
-            "radius": 0.07
-          },
-          {
-            "x": 0.6,
-            "y": 0.33,
-            "radius": 0.065
-          },
-          {
-            "x": 0.72,
-            "y": 0.345,
-            "radius": 0.065
-          }
+          {"x": 0.295, "y": 0.3, "radius": 0.07, "label": "Lot", "icon": "🧔"},
+          {"x": 0.455, "y": 0.32, "radius": 0.07, "label": "Su esposa", "icon": "👩"},
+          {"x": 0.6, "y": 0.33, "radius": 0.065, "label": "Hija mayor", "icon": "👧"},
+          {"x": 0.72, "y": 0.345, "radius": 0.065, "label": "Hija menor", "icon": "👧"}
+        ],
+        "decoys": [
+          {"x": 0.14, "y": 0.27, "radius": 0.08, "label": "Ángel", "icon": "😇", "response": "😇 Es un ángel que los guía… busca a la familia de Lot"},
+          {"x": 0.87, "y": 0.27, "radius": 0.08, "label": "Ángel", "icon": "😇", "response": "😇 Es un ángel que los guía… busca a la familia de Lot"}
         ]
       }
     },
