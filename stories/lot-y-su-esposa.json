@@ -146,11 +146,11 @@
       "image": "images/lot-y-su-esposa/13-llegaron-a-zoar.webp",
       "interaction": {
         "type": "RHYTHM",
-        "hint": "Toca las huellas cuando brillen para llegar a Zoar",
-        "count": 6,
+        "hint": "Toca las huellas cuando brillen para que Lot y sus hijas lleguen a Zoar",
+        "count": 3,
         "periodMillis": 900,
         "icon": "👣",
-        "walkers": ["👣", "👣", "👣", "👣", "👣", "👣"],
+        "walkers": ["🧔", "👧", "👧"],
         "goal": "🏘️"
       }
     },
