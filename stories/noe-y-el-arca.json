@@ -48,12 +48,18 @@
       "image": "images/noe-y-el-arca/04-los-animales-llegan.webp",
       "interaction": {
         "type": "RHYTHM",
-        "hint": "Toca la huella cuando brille para que cada pareja suba al arca",
+        "hint": "Toca la huella cuando brille para que cada animal suba al arca",
         "count": 5,
         "periodMillis": 1000,
         "icon": "🐾",
-        "walkers": ["🦁🦁", "🦒🦒", "🐘🐘", "🦓🦓", "🐑🐑"],
-        "goal": "🚢"
+        "walkerImages": [
+          "images/noe-y-el-arca/animal-03-jirafa.webp",
+          "images/noe-y-el-arca/animal-02-elefante.webp",
+          "images/noe-y-el-arca/animal-05-cebra.webp",
+          "images/noe-y-el-arca/animal-04-rinoceronte.webp",
+          "images/noe-y-el-arca/animal-01-oveja.webp"
+        ],
+        "goalImage": "images/noe-y-el-arca/meta-arca.webp"
       }
     },
     {

@@ -127,13 +127,20 @@ def validate_new_game(kind, interaction, prefix, errors):
         if period is not None and not in_range(period, BEAT_MILLIS):
             errors.append(f"{prefix}: RHYTHM periodMillis must be between {BEAT_MILLIS[0]} and {BEAT_MILLIS[1]}")
         walkers = interaction.get("walkers") or []
+        walker_images = interaction.get("walkerImages") or []
         if walkers:
             if len(walkers) != interaction.get("count"):
                 errors.append(f"{prefix}: RHYTHM walkers needs one entry per beat (count)")
             if any(not isinstance(w, str) or not w.strip() for w in walkers):
                 errors.append(f"{prefix}: RHYTHM walkers must be non-empty emoji strings")
-            if not isinstance(interaction.get("goal"), str) or not interaction["goal"].strip():
-                errors.append(f"{prefix}: RHYTHM goal is required with walkers")
+        if walker_images and len(walker_images) != interaction.get("count"):
+            errors.append(f"{prefix}: RHYTHM walkerImages needs one image per beat (count)")
+        for i, image in enumerate(walker_images):
+            validate_asset(image, f"{prefix}.walkerImages[{i}]", errors)
+        validate_asset(interaction.get("goalImage"), f"{prefix}.goalImage", errors)
+        has_goal = bool(interaction.get("goalImage")) or (isinstance(interaction.get("goal"), str) and interaction["goal"].strip())
+        if (walkers or walker_images) and not has_goal:
+            errors.append(f"{prefix}: RHYTHM goal or goalImage is required with walkers")
 
 
 def is_number(value) -> bool:
