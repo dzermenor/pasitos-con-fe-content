@@ -4,31 +4,31 @@
     {
       "id": "david-and-goliath",
       "version": 1,
-      "minAppVersion": 3,
+      "minAppVersion": 2,
       "path": "stories/david-and-goliath.json"
     },
     {
       "id": "panes-y-peces",
       "version": 1,
-      "minAppVersion": 3,
+      "minAppVersion": 2,
       "path": "stories/panes-y-peces.json"
     },
     {
       "id": "noe-y-el-arca",
       "version": 1,
-      "minAppVersion": 3,
+      "minAppVersion": 2,
       "path": "stories/noe-y-el-arca.json"
     },
     {
       "id": "lot-y-su-esposa",
       "version": 1,
-      "minAppVersion": 3,
+      "minAppVersion": 2,
       "path": "stories/lot-y-su-esposa.json"
     },
     {
       "id": "resurreccion-de-lazaro",
       "version": 1,
-      "minAppVersion": 3,
+      "minAppVersion": 2,
       "path": "stories/resurreccion-de-lazaro.json"
     }
   ]
