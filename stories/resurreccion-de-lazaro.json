@@ -73,7 +73,28 @@
       "id": "correr-la-piedra",
       "title": "Frente a la tumba",
       "text": "Lázaro estaba sepultado en una cueva cerrada con una piedra. Jesús pidió a las personas que la movieran.",
-      "image": "images/resurreccion-de-lazaro/10-correr-la-piedra.webp"
+      "image": "images/resurreccion-de-lazaro/10-correr-la-piedra.webp",
+      "interaction": {
+        "type": "TRUE_FALSE",
+        "hint": "¿Verdadero o falso? Recuerda lo que pasó",
+        "statements": [
+          {
+            "text": "Marta y María eran hermanas de Lázaro.",
+            "answer": true,
+            "explanation": "Sí. Lázaro vivía en Betania con sus hermanas, Marta y María."
+          },
+          {
+            "text": "Jesús pidió que dejaran la piedra en su lugar.",
+            "answer": false,
+            "explanation": "No. Jesús pidió a las personas que movieran la piedra."
+          },
+          {
+            "text": "Lázaro llevaba cuatro días sepultado.",
+            "answer": true,
+            "explanation": "Sí. Cuando Jesús llegó, Lázaro llevaba cuatro días en la tumba."
+          }
+        ]
+      }
     },
     {
       "id": "marta-tiene-una-duda",

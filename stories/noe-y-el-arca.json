@@ -147,6 +147,15 @@
       "verse": {
         "text": "Después de esperar otros siete días, Noé volvió a soltar la paloma; esta vez la paloma regresó a él por la tarde con una hoja de olivo fresca en su pico…",
         "reference": "Génesis 8:10-11"
+      },
+      "interaction": {
+        "type": "CATCH",
+        "hint": "Mueve la paloma para atrapar las hojas de olivo",
+        "count": 4,
+        "itemLabel": "hojas de olivo",
+        "itemImage": "images/noe-y-el-arca/hoja-de-olivo.webp",
+        "catcherImage": "images/noe-y-el-arca/paloma.webp",
+        "fallMillis": 3000
       }
     },
     {

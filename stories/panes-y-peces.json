@@ -64,11 +64,38 @@
     {
       "id": "prepara-cinco-porciones",
       "title": "Preparemos el reparto",
-      "text": "Los discípulos comenzaron a llevar el alimento a las personas que esperaban sentadas sobre la hierba. Cada familia recibió su canasta con pan y pescado.",
+      "text": "Los discípulos comenzaron a llevar el alimento a las personas que esperaban sentadas sobre la hierba. Todo empezó con lo que un niño compartió.",
       "image": "images/panes-y-peces/08-prepara-cinco-porciones.webp",
       "verse": {
         "text": "Los discípulos respondieron: —Pero no tenemos más que cinco panes y dos pescados.",
         "reference": "Mateo 14:17"
+      },
+      "interaction": {
+        "type": "COUNT",
+        "hint": "Antes de repartir, cuenta lo que el niño compartió",
+        "questions": [
+          {
+            "prompt": "¿Cuántos panes tenía el niño?",
+            "icon": "🍞",
+            "answer": 5,
+            "options": [
+              3,
+              5,
+              7
+            ]
+          },
+          {
+            "prompt": "¿Y cuántos peces?",
+            "icon": "🐟",
+            "answer": 2,
+            "options": [
+              1,
+              2,
+              4
+            ]
+          }
+        ],
+        "wrongResponse": "Casi. Recuerda lo que dijo Andrés: un niño tenía cinco panes y dos peces."
       }
     },
     {

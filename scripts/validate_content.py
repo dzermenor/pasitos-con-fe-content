@@ -34,9 +34,11 @@ INTERACTION_MIN_APP_VERSION = {
     "CATCH": 3,
     "RHYTHM": 3,
     "SCRATCH": 3,
+    "COUNT": 3,
+    "TRUE_FALSE": 3,
 }
 # Games played on the scene's own illustration, which must therefore have one.
-ON_SCENE_IMAGE = {"FIND", "PUZZLE", "SCRATCH"}
+ON_SCENE_IMAGE = {"PUZZLE", "SCRATCH"}
 MAX_ORDER_STEPS = 5
 MIN_ORDER_STEPS = 3
 SPOT_RADIUS_RANGE = (0.03, 0.25)
@@ -120,6 +122,38 @@ def validate_new_game(kind, interaction, prefix, errors):
         validate_asset(interaction.get("itemImage"), f"{prefix}.itemImage", errors)
         for i, image in enumerate(interaction.get("itemImages") or []):
             validate_asset(image, f"{prefix}.itemImages[{i}]", errors)
+        validate_asset(interaction.get("catcherImage"), f"{prefix}.catcherImage", errors)
+    elif kind == "COUNT":
+        if not interaction.get("wrongResponse"):
+            errors.append(f"{prefix}: COUNT wrongResponse is required")
+        questions = interaction.get("questions") or []
+        if not 1 <= len(questions) <= 3:
+            errors.append(f"{prefix}: COUNT questions needs between 1 and 3")
+        for i, question in enumerate(questions):
+            options = question.get("options") or []
+            if not question.get("prompt"):
+                errors.append(f"{prefix}: COUNT questions[{i}].prompt is required")
+            if not 2 <= len(options) <= 4 or len(set(options)) != len(options):
+                errors.append(f"{prefix}: COUNT questions[{i}].options needs 2 to 4 different numbers")
+            if any(not isinstance(o, int) or not 0 <= o <= 20 for o in options):
+                errors.append(f"{prefix}: COUNT questions[{i}].options must be whole numbers from 0 to 20")
+            if question.get("answer") not in options:
+                errors.append(f"{prefix}: COUNT questions[{i}].answer must be one of its options")
+            validate_asset(question.get("image"), f"{prefix}.questions[{i}].image", errors)
+    elif kind == "TRUE_FALSE":
+        statements = interaction.get("statements") or []
+        if not 2 <= len(statements) <= 5:
+            errors.append(f"{prefix}: TRUE_FALSE statements needs between 2 and 5")
+        answers = [s.get("answer") for s in statements]
+        if any(not isinstance(a, bool) for a in answers):
+            errors.append(f"{prefix}: TRUE_FALSE every statement needs answer true or false")
+        elif True not in answers or False not in answers:
+            errors.append(f"{prefix}: TRUE_FALSE needs at least one true and one false statement")
+        for i, statement in enumerate(statements):
+            if not statement.get("text"):
+                errors.append(f"{prefix}: TRUE_FALSE statements[{i}].text is required")
+            if not statement.get("explanation"):
+                errors.append(f"{prefix}: TRUE_FALSE statements[{i}].explanation is required")
     elif kind == "RHYTHM":
         if not in_range(interaction.get("count"), RHYTHM_COUNT):
             errors.append(f"{prefix}: RHYTHM count must be between {RHYTHM_COUNT[0]} and {RHYTHM_COUNT[1]}")
@@ -303,7 +337,7 @@ def validate_interaction(interaction, prefix, errors):
         validate_find(interaction, prefix, errors)
     elif kind == "ORDER":
         validate_order(interaction, prefix, errors)
-    elif kind in ("MEMORY", "PUZZLE", "CATCH", "RHYTHM", "SCRATCH"):
+    elif kind in ("MEMORY", "PUZZLE", "CATCH", "RHYTHM", "SCRATCH", "COUNT", "TRUE_FALSE"):
         validate_new_game(kind, interaction, prefix, errors)
 
 
