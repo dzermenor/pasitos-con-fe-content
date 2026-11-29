@@ -75,10 +75,10 @@
         "itemLabel": "canastas",
         "hint": "Toca la canasta que ya llegó a cada familia",
         "spots": [
-          {"x": 0.24, "y": 0.445, "radius": 0.09, "label": "La mamá y su niño", "icon": "👩‍👦"},
-          {"x": 0.755, "y": 0.46, "radius": 0.09, "label": "El papá y su hijo", "icon": "👨‍👦"},
-          {"x": 0.25, "y": 0.635, "radius": 0.09, "label": "El papá y sus hijas", "icon": "👨‍👧‍👧"},
-          {"x": 0.785, "y": 0.63, "radius": 0.09, "label": "La mamá y su niña", "icon": "👩‍👧"}
+          {"x": 0.24, "y": 0.445, "radius": 0.09, "label": "La mamá y su niño", "icon": "🧺"},
+          {"x": 0.755, "y": 0.46, "radius": 0.09, "label": "El papá y su hijo", "icon": "🧺"},
+          {"x": 0.25, "y": 0.635, "radius": 0.09, "label": "El papá y sus hijas", "icon": "🧺"},
+          {"x": 0.785, "y": 0.63, "radius": 0.09, "label": "La mamá y su niña", "icon": "🧺"}
         ],
         "decoys": [
           {"x": 0.25, "y": 0.26, "radius": 0.07, "response": "🧺 Esa canasta todavía va en camino… busca las que ya llegaron a una familia"},
