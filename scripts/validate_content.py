@@ -177,15 +177,14 @@ def validate_find(interaction, prefix, errors):
     count = interaction.get("count")
     if count is not None and not (isinstance(count, int) and 1 <= count <= len(spots)):
         errors.append(f"{prefix}: FIND count must be between 1 and the number of spots")
-    # The child must be able to tell what counts: name every spot (the "Busca" list), let any
-    # `count` of many spots do (every animal is valid), or answer the look-alikes with decoys.
-    all_named = bool(spots) and all(spot.get("label") for spot in spots)
-    some_of_many = count is not None and count < len(spots)
-    if not (all_named or some_of_many or decoys):
-        errors.append(
-            f"{prefix}: FIND must make clear what counts: give every spot a label (Busca list), "
-            "ask for a count smaller than the spots (any of them), or add decoys with a response"
-        )
+    # Never open-ended: the "Busca" list always says who or what to look for, so every spot is
+    # named (label, and an icon to recognise it without reading). `count` (any few of many) and
+    # `decoys` (kind answers for look-alikes) are extras on top of the list, not instead of it.
+    for i, spot in enumerate(spots):
+        if not spot.get("label"):
+            errors.append(f"{prefix}: FIND spots[{i}].label is required: always say who or what to look for")
+        if not spot.get("icon"):
+            errors.append(f"{prefix}: FIND spots[{i}].icon is required next to its label")
 
 
 def validate_order(interaction, prefix, errors):

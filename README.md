@@ -60,7 +60,7 @@ El validador también exige, para toda historia de esta rama:
 
 - **Sin juegos retirados:** `HOLD` sin `visual` (la barra que se carga), `DELIVER` (arrastrar a cada grupo), `TIMING` (el dial que gira), `SWIPE` sin `visual` y `COLLECT` sin `wrongItemImages`. Usa en su lugar `HOLD` con `SLING`, `SWIPE` con `TRACE`, `FIND`, `MEMORY`, `PUZZLE`, `CATCH`, `RHYTHM`, `SCRATCH`, o deja la escena solo para leer. La app los sigue mostrando porque historias ya publicadas en `main` los usan; si copias este validador a `main`, esas historias deben actualizarse primero.
 - **Cada juego una sola vez por historia** (sin contar el repaso `ORDER` y la reflexión `CHOICE` final) y **nunca el mismo juego en dos escenas seguidas**.
-- **`FIND` deja claro qué cuenta**, con al menos una variante: todos los puntos con `label` (lista “Busca”), `count` menor que los puntos (cualquiera de muchos) o `decoys` con `response` para lo que se parece pero no vale. `RHYTHM` puede llevar `walkers` (un emoji por pulso) y `goal`.
+- **`FIND` siempre dice a quién o qué buscar:** cada punto lleva `label` e `icon`, que forman la lista “Busca”. Encima de eso puede usar `count` menor que los puntos (cualquiera de muchos), `decoys` con `response` para lo que se parece pero no vale y `area` para que cuente toda la figura. `RHYTHM` puede llevar `walkers` (un emoji por pulso) y `goal`.
 
 `CATCH` y `RHYTHM` no arrancan solos: la app muestra “▶ ¡Empezar!” y solo al tocarlo empieza el juego. El detalle de cada juego está en `docs/JUEGOS_EXISTENTES.md` y `docs/CONTENT_GUIDE.md` del proyecto Android.
 
