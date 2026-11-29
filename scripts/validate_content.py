@@ -481,6 +481,34 @@ def validate_story(item, errors):
         errors.append(f"{label}: catalog minAppVersion must be at least {required} for the mechanics it uses")
 
 
+APP_UPDATE_KEYS = ("minSupportedVersionCode", "recommendedVersionCode")
+
+
+def validate_app_update(catalog, errors):
+    """Optional `appUpdate` block: asks installed apps to update (see PASAR_DE_DEV_A_MAIN.md)."""
+    if "appUpdate" not in catalog:
+        return
+    block = catalog["appUpdate"]
+    if not isinstance(block, dict):
+        errors.append("catalog.appUpdate must be an object")
+        return
+    for key in block:
+        if key not in APP_UPDATE_KEYS:
+            errors.append(f"catalog.appUpdate.{key} is not an allowed key (use {' or '.join(APP_UPDATE_KEYS)})")
+    for key in APP_UPDATE_KEYS:
+        value = block.get(key)
+        # bool is an int in Python: true/false must not pass as a versionCode.
+        if key in block and (not isinstance(value, int) or isinstance(value, bool) or value < 1):
+            errors.append(f"catalog.appUpdate.{key} must be an integer versionCode of at least 1")
+    minimum, recommended = block.get(APP_UPDATE_KEYS[0]), block.get(APP_UPDATE_KEYS[1])
+    both_valid = all(isinstance(v, int) and not isinstance(v, bool) for v in (minimum, recommended))
+    if both_valid and minimum > recommended:
+        errors.append(
+            "catalog.appUpdate.minSupportedVersionCode must not be greater than recommendedVersionCode "
+            "(the required update already covers the suggested one)"
+        )
+
+
 def main() -> int:
     errors = []
     try:
@@ -491,6 +519,7 @@ def main() -> int:
 
     if catalog.get("schemaVersion") != 1:
         errors.append("catalog.schemaVersion must be 1")
+    validate_app_update(catalog, errors)
     stories = catalog.get("stories")
     if not isinstance(stories, list):
         errors.append("catalog.stories must be an array")

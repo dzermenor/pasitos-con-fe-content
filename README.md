@@ -22,6 +22,8 @@ El workflow valida todas las historias antes de desplegar. En pull requests sola
 2. Revísala en la app de desarrollo.
 3. Cuando se apruebe, súbela a `main` con un commit propio e incrementa su `version` (historia y catálogo) para que llegue a quien ya tiene la app. No hagas merge de `develop` a `main`: bajaría las versiones a 1.
 
+> **Antes de llevar cualquier cosa de `develop` a `main`, lee `docs/PASAR_DE_DEV_A_MAIN.md` del proyecto Android.** El bloque `appUpdate` del `catalog.json` de `develop` **nunca se copia a `main`**: ahí hay valores de prueba que bloquearían la app de los usuarios. El valor de `main` se decide aparte, según ese documento.
+
 `/dev/` no es privado: cualquiera con la URL puede verlo, aunque la app publicada nunca lo lee.
 
 ## Comprobar localmente
