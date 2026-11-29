@@ -74,6 +74,11 @@
       "verse": {
         "text": "los ángeles lo agarraron de la mano",
         "reference": "Génesis 19:16"
+      },
+      "interaction": {
+        "type": "PUZZLE",
+        "hint": "Arma la escena: arrastra cada pieza a su lugar",
+        "gridSize": 3
       }
     },
     {
@@ -149,8 +154,12 @@
     {
       "id": "la-columna-de-sal",
       "title": "La columna de sal",
-      "text": "Se convirtió en una columna de sal. Lot y sus hijas siguieron adelante.",
-      "image": "images/lot-y-su-esposa/16-la-columna-de-sal.webp"
+      "text": "La esposa de Lot se convirtió en una columna de sal. Lot y sus hijas siguieron adelante.",
+      "image": "images/lot-y-su-esposa/16-la-columna-de-sal.webp",
+      "interaction": {
+        "type": "SCRATCH",
+        "hint": "Rasca la imagen con el dedo para ver qué le pasó a la esposa de Lot"
+      }
     },
     {
       "id": "recuerda-la-historia",

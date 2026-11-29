@@ -152,11 +152,34 @@
     {
       "id": "salir-del-arca",
       "title": "De nuevo en tierra firme",
-      "text": "Cuando la tierra se secó, Dios le dijo a Noé que saliera con su familia y con todos los animales. Lo primero que hizo Noé fue construir un altar para adorar a Dios y darle gracias.",
+      "text": "Cuando la tierra se secó, Dios le dijo a Noé que saliera con su familia y con todos los animales. Lo primero que hizo Noé fue construir un altar para adorar a Dios y darle gracias. ¿Qué fue lo primero que hizo Noé?",
       "image": "images/noe-y-el-arca/11-salir-del-arca.webp",
       "verse": {
         "text": "Todos ustedes—tú y tu esposa, y tus hijos y sus esposas—salgan del barco.",
         "reference": "Génesis 8:16"
+      },
+      "interaction": {
+        "type": "CHOICE",
+        "options": [
+          {
+            "id": "altar",
+            "label": "Construyó un altar para dar gracias a Dios",
+            "icon": "🙏"
+          },
+          {
+            "id": "casa",
+            "label": "Construyó una casa nueva",
+            "icon": "🏠"
+          },
+          {
+            "id": "arca",
+            "label": "Volvió a subir al arca",
+            "icon": "⛵"
+          }
+        ],
+        "correctOptionId": "altar",
+        "response": "¡Así es! Lo primero que hizo Noé fue darle gracias a Dios.",
+        "incorrectResponse": "Eso no fue lo primero. Lee otra vez: ¿qué construyó Noé para adorar a Dios?"
       }
     },
     {
