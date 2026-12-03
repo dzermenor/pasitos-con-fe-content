@@ -1,6 +1,6 @@
 {
   "id": "lot-y-su-esposa",
-  "version": 1,
+  "version": 2,
   "title": "Lot y su esposa",
   "subtitle": "Una advertencia en el camino",
   "bibleReference": "Génesis 11:27; 13:5-13; 18:20-33; 19:1-30",
@@ -76,16 +76,9 @@
         "reference": "Génesis 19:16"
       },
       "interaction": {
-        "type": "COLLECT",
-        "count": 4,
-        "itemLabel": "Familia de Lot",
-        "itemImages": [
-          "images/lot-y-su-esposa/item-lot.webp",
-          "images/lot-y-su-esposa/item-esposa.webp",
-          "images/lot-y-su-esposa/item-hija-1.webp",
-          "images/lot-y-su-esposa/item-hija-2.webp"
-        ],
-        "hint": "Toca a cada uno para tomarlo de la mano"
+        "type": "PUZZLE",
+        "hint": "Arma la escena: arrastra cada pieza a su lugar",
+        "gridSize": 3
       }
     },
     {
@@ -96,21 +89,32 @@
         "text": "¡No miren hacia atrás, ni se detengan en el valle!",
         "reference": "Génesis 19:17"
       },
-      "image": "images/lot-y-su-esposa/11-no-miren-atras.webp",
-      "interaction": {
-        "type": "SWIPE",
-        "hint": "Desliza para huir sin mirar atrás"
-      }
+      "image": "images/lot-y-su-esposa/11-no-miren-atras.webp"
     },
     {
       "id": "una-ciudad-cercana",
       "title": "Una ciudad cercana",
-      "text": "Lot temía no llegar a las montañas. Pidió ir a una pequeña ciudad cercana. ¿A qué ciudad pidió ir Lot?",
+      "text": "Lot temía no llegar a las montañas. Pidió ir a Zoar, una pequeña ciudad cercana, y se lo permitieron.",
       "image": "images/lot-y-su-esposa/12-una-ciudad-cercana.webp",
       "verse": {
         "text": "aquí cerca hay una ciudad pequeña",
         "reference": "Génesis 19:20"
       },
+      "interaction": {
+        "type": "RHYTHM",
+        "hint": "Toca las huellas cuando brillen para que Lot y sus hijas lleguen a Zoar",
+        "count": 3,
+        "periodMillis": 900,
+        "icon": "👣",
+        "walkers": ["🧔", "👧", "👧"],
+        "goal": "🏘️"
+      }
+    },
+    {
+      "id": "llegaron-a-zoar",
+      "title": "A salvo",
+      "text": "Lot y sus hijas llegaron a la ciudad cuando el sol empezaba a salir. ¿A qué ciudad pidió ir Lot?",
+      "image": "images/lot-y-su-esposa/13-llegaron-a-zoar.webp",
       "interaction": {
         "type": "CHOICE",
         "options": [
@@ -136,12 +140,6 @@
       }
     },
     {
-      "id": "llegaron-a-zoar",
-      "title": "Llegaron a Zoar",
-      "text": "Le permitieron ir. Lot llegó a Zoar cuando el sol empezaba a salir.",
-      "image": "images/lot-y-su-esposa/13-llegaron-a-zoar.webp"
-    },
-    {
       "id": "la-destruccion",
       "title": "La destrucción",
       "text": "Entonces cayó fuego sobre Sodoma y Gomorra. Las dos ciudades fueron destruidas.",
@@ -156,8 +154,40 @@
     {
       "id": "la-columna-de-sal",
       "title": "La columna de sal",
-      "text": "Se convirtió en una columna de sal. Lot y sus hijas siguieron adelante.",
-      "image": "images/lot-y-su-esposa/16-la-columna-de-sal.webp"
+      "text": "La esposa de Lot se convirtió en una columna de sal. Lot y sus hijas siguieron adelante.",
+      "image": "images/lot-y-su-esposa/16-la-columna-de-sal.webp",
+      "interaction": {
+        "type": "SCRATCH",
+        "hint": "Rasca la imagen con el dedo para ver qué le pasó a la esposa de Lot"
+      }
+    },
+    {
+      "id": "recuerda-la-historia",
+      "title": "¿Recuerdas cómo pasó?",
+      "text": "Lot y su familia escucharon la advertencia de Dios. Vamos a recordar lo que pasó.",
+      "image": "images/lot-y-su-esposa/01-cover.webp",
+      "interaction": {
+        "type": "ORDER",
+        "hint": "Toca los dibujos en el orden en que pasaron",
+        "steps": [
+          {
+            "label": "Lot se va a vivir a la ciudad",
+            "image": "images/lot-y-su-esposa/03-una-nueva-ciudad.webp"
+          },
+          {
+            "label": "Llegan dos visitantes",
+            "image": "images/lot-y-su-esposa/06-dos-visitantes.webp"
+          },
+          {
+            "label": "Salen de prisa de la ciudad",
+            "image": "images/lot-y-su-esposa/10-era-hora-de-salir.webp"
+          },
+          {
+            "label": "Llegan a Zoar",
+            "image": "images/lot-y-su-esposa/13-llegaron-a-zoar.webp"
+          }
+        ]
+      }
     },
     {
       "id": "un-nuevo-camino",
