@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "david-and-goliath",
-  "version": 1,
+  "version": 2,
   "title": "David y Goliat",
   "subtitle": "Una historia de valor, fe y confianza",
   "bibleReference": "1 Samuel 17",
@@ -119,32 +119,59 @@
       },
       "interaction": {
         "type": "HOLD",
-        "hint": "Mantén presionado y suelta en la zona dorada",
+        "hint": "Mantén presionado para girar la honda y suelta cuando el anillo esté en la zona dorada",
+        "visual": {"kind": "SLING", "anchor": {"x": 0.2, "y": 0.25}, "target": {"x": 0.88, "y": 0.48}},
         "durationMillis": 1400,
         "wrongResponse": "David se dio prisa y corrió al combate contra el filisteo (1 Samuel 17:48)."
       }
     },
     {
       "id": "launch",
-      "title": "Lanza la piedra",
+      "title": "La piedra vuela",
       "image": "images/david-and-goliath/10-launch.webp",
       "verse": {
         "text": "…y, sacando una piedra de su bolsa, disparó su honda y le pegó al filisteo en plena cara. La piedra se le clavó en la frente, y el filisteo cayó de cara al suelo.",
         "reference": "1 Samuel 17:49"
-      },
-      "interaction": {
-        "type": "TIMING",
-        "hint": "Toca cuando la piedra pase por la zona dorada",
-        "periodMillis": 1600,
-        "itemImage": "images/david-and-goliath/piedra-lisa-01.webp",
-        "wrongResponse": "David tiró la piedra con la honda y le dio al filisteo en la frente (1 Samuel 17:49)."
       }
     },
     {
       "id": "victory",
       "title": "David derrota a Goliat",
       "text": "Cuando Goliat avanzó para atacarlo, David corrió hacia él, tomó una piedra y la lanzó con su honda. La piedra golpeó al gigante en la frente y Goliat cayó al suelo. David lo venció y los filisteos huyeron.",
-      "image": "images/david-and-goliath/11-victory.webp"
+      "image": "images/david-and-goliath/11-victory.webp",
+      "interaction": {
+        "type": "PUZZLE",
+        "hint": "Arma la escena: arrastra cada pieza a su lugar",
+        "gridSize": 3
+      }
+    },
+    {
+      "id": "recuerda-la-historia",
+      "title": "¿Recuerdas cómo pasó?",
+      "text": "David confió en Dios de principio a fin. Vamos a recordar lo que pasó.",
+      "image": "images/david-and-goliath/01-cover.webp",
+      "interaction": {
+        "type": "ORDER",
+        "hint": "Toca los dibujos en el orden en que pasaron",
+        "steps": [
+          {
+            "label": "David llega al campamento",
+            "image": "images/david-and-goliath/03-arrival.webp"
+          },
+          {
+            "label": "Escoge cinco piedras lisas",
+            "image": "images/david-and-goliath/08-stones.webp"
+          },
+          {
+            "label": "Lanza la piedra con su honda",
+            "image": "images/david-and-goliath/10-launch.webp"
+          },
+          {
+            "label": "David vence a Goliat",
+            "image": "images/david-and-goliath/11-victory.webp"
+          }
+        ]
+      }
     },
     {
       "id": "reflection",

@@ -3,8 +3,8 @@
   "stories": [
     {
       "id": "david-and-goliath",
-      "version": 1,
-      "minAppVersion": 1,
+      "version": 2,
+      "minAppVersion": 2,
       "path": "stories/david-and-goliath.json"
     },
     {
