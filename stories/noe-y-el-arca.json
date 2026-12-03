@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "noe-y-el-arca",
-  "version": 2,
+  "version": 3,
   "title": "Noé y el arca",
   "subtitle": "Confianza, cuidado y una promesa",
   "bibleReference": "Génesis 6–9",
@@ -44,20 +44,22 @@
     {
       "id": "los-animales-llegan",
       "title": "Llegan los animales",
-      "text": "Animales de toda clase llegaron al arca de dos en dos: un macho y una hembra. Ayuda a Noé a guiar a estos animales hasta la entrada.",
+      "text": "Animales de toda clase llegaron al arca de dos en dos: un macho y una hembra.",
       "image": "images/noe-y-el-arca/04-los-animales-llegan.webp",
       "interaction": {
-        "type": "COLLECT",
-        "count": 6,
-        "itemLabel": "animal",
-        "itemImages": [
-          "images/noe-y-el-arca/animal-01-oveja.webp",
-          "images/noe-y-el-arca/animal-02-elefante.webp",
+        "type": "RHYTHM",
+        "hint": "Toca la huella cuando brille para que cada animal suba al arca",
+        "count": 5,
+        "periodMillis": 1000,
+        "icon": "🐾",
+        "walkerImages": [
           "images/noe-y-el-arca/animal-03-jirafa.webp",
-          "images/noe-y-el-arca/animal-04-rinoceronte.webp",
+          "images/noe-y-el-arca/animal-02-elefante.webp",
           "images/noe-y-el-arca/animal-05-cebra.webp",
-          "images/noe-y-el-arca/animal-06-capibara.webp"
-        ]
+          "images/noe-y-el-arca/animal-04-rinoceronte.webp",
+          "images/noe-y-el-arca/animal-01-oveja.webp"
+        ],
+        "goalImage": "images/noe-y-el-arca/meta-arca.webp"
       }
     },
     {
@@ -65,6 +67,28 @@
       "title": "Todos a salvo",
       "text": "Noé entró al arca con su esposa, sus tres hijos y las esposas de ellos. Detrás entraron los animales. Cuando todos estuvieron adentro, Dios mismo cerró la puerta.",
       "image": "images/noe-y-el-arca/05-entrar-en-el-arca.webp",
+      "interaction": {
+        "type": "MEMORY",
+        "hint": "Entraron de dos en dos: encuentra las parejas",
+        "cards": [
+          {
+            "label": "Ovejas",
+            "image": "images/noe-y-el-arca/animal-01-oveja.webp"
+          },
+          {
+            "label": "Elefantes",
+            "image": "images/noe-y-el-arca/animal-02-elefante.webp"
+          },
+          {
+            "label": "Jirafas",
+            "image": "images/noe-y-el-arca/animal-03-jirafa.webp"
+          },
+          {
+            "label": "Cebras",
+            "image": "images/noe-y-el-arca/animal-05-cebra.webp"
+          }
+        ]
+      },
       "verse": {
         "text": "Entraron en el barco por parejas—macho y hembra—tal como Dios había ordenado a Noé.",
         "reference": "Génesis 7:9"
@@ -83,16 +107,16 @@
     {
       "id": "dios-cuida-de-todos",
       "title": "Dios se acuerda de Noé",
-      "text": "Pasaron muchos días dentro del arca. La familia daba de comer a los animales y esperaba con paciencia. Dios no se olvidó de ellos. Ayuda a Noé a llenar el comedero.",
+      "text": "Pasaron muchos días dentro del arca. La familia daba de comer a los animales y esperaba con paciencia. Dios no se olvidó de ellos. Arma la escena para ver cómo cuidaban a los animales.",
       "image": "images/noe-y-el-arca/07-dios-cuida-de-todos.webp",
       "verse": {
         "text": "Entonces Dios se acordó de Noé y de todos los animales salvajes y domésticos que estaban con él en el barco…",
         "reference": "Génesis 8:1"
       },
       "interaction": {
-        "type": "HOLD",
-        "hint": "Mantén presionado y suelta en la zona dorada",
-        "durationMillis": 1800
+        "type": "PUZZLE",
+        "hint": "Arma la escena: arrastra cada pieza a su lugar",
+        "gridSize": 3
       }
     },
     {
@@ -113,10 +137,6 @@
       "verse": {
         "text": "También soltó una paloma para ver si el agua se había retirado y si la paloma podía encontrar suelo seco…",
         "reference": "Génesis 8:8"
-      },
-      "interaction": {
-        "type": "SWIPE",
-        "hint": "Desliza para acompañar el vuelo de la paloma"
       }
     },
     {
@@ -127,16 +147,64 @@
       "verse": {
         "text": "Después de esperar otros siete días, Noé volvió a soltar la paloma; esta vez la paloma regresó a él por la tarde con una hoja de olivo fresca en su pico…",
         "reference": "Génesis 8:10-11"
+      },
+      "interaction": {
+        "type": "CATCH",
+        "hint": "Mueve la paloma para atrapar las hojas de olivo",
+        "count": 4,
+        "itemLabel": "hojas de olivo",
+        "itemImage": "images/noe-y-el-arca/hoja-de-olivo.webp",
+        "catcherImage": "images/noe-y-el-arca/paloma.webp",
+        "fallMillis": 3000
       }
     },
     {
       "id": "salir-del-arca",
       "title": "De nuevo en tierra firme",
-      "text": "Cuando la tierra se secó, Dios le dijo a Noé que saliera con su familia y con todos los animales. Lo primero que hizo Noé fue construir un altar para adorar a Dios y darle gracias.",
+      "text": "Cuando la tierra se secó, Dios le dijo a Noé que saliera con su familia y con todos los animales. Lo primero que hizo Noé fue construir un altar para adorar a Dios y darle gracias. ¿Qué fue lo primero que hizo Noé?",
       "image": "images/noe-y-el-arca/11-salir-del-arca.webp",
       "verse": {
         "text": "Todos ustedes—tú y tu esposa, y tus hijos y sus esposas—salgan del barco.",
         "reference": "Génesis 8:16"
+      },
+      "interaction": {
+        "type": "CHOICE",
+        "options": [
+          {
+            "id": "altar",
+            "label": "Construyó un altar para dar gracias a Dios",
+            "icon": "🙏"
+          },
+          {
+            "id": "casa",
+            "label": "Construyó una casa nueva",
+            "icon": "🏠"
+          },
+          {
+            "id": "arca",
+            "label": "Volvió a subir al arca",
+            "icon": "⛵"
+          }
+        ],
+        "correctOptionId": "altar",
+        "response": "¡Así es! Lo primero que hizo Noé fue darle gracias a Dios.",
+        "incorrectResponse": "Eso no fue lo primero. Lee otra vez: ¿qué construyó Noé para adorar a Dios?"
+      }
+    },
+    {
+      "id": "recuerda-la-historia",
+      "title": "¿Recuerdas cómo pasó?",
+      "text": "Noé confió en Dios paso a paso. Vamos a recordar lo que pasó, desde el principio.",
+      "image": "images/noe-y-el-arca/01-cover.webp",
+      "interaction": {
+        "type": "ORDER",
+        "hint": "Toca los dibujos en el orden en que pasaron",
+        "steps": [
+          { "label": "Noé construye el arca", "image": "images/noe-y-el-arca/03-construir-el-arca.webp" },
+          { "label": "Los animales entran", "image": "images/noe-y-el-arca/05-entrar-en-el-arca.webp" },
+          { "label": "Llueve muchos días", "image": "images/noe-y-el-arca/06-comienza-la-lluvia.webp" },
+          { "label": "La paloma trae una hoja", "image": "images/noe-y-el-arca/10-la-paloma-regresa.webp" }
+        ]
       }
     },
     {
