@@ -9,8 +9,8 @@
     },
     {
       "id": "panes-y-peces",
-      "version": 1,
-      "minAppVersion": 1,
+      "version": 2,
+      "minAppVersion": 2,
       "path": "stories/panes-y-peces.json"
     },
     {

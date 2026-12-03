@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "panes-y-peces",
-  "version": 1,
+  "version": 2,
   "title": "Jesús alimenta a la multitud",
   "subtitle": "Una historia de generosidad, fe y provisión",
   "bibleReference": "Juan 6:1-13; Mateo 14:13-21",
@@ -64,17 +64,38 @@
     {
       "id": "prepara-cinco-porciones",
       "title": "Preparemos el reparto",
-      "text": "Los discípulos comenzaron a llevar el alimento a las personas que esperaban sentadas sobre la hierba. Acompañemos este momento preparando cinco porciones.",
+      "text": "Los discípulos comenzaron a llevar el alimento a las personas que esperaban sentadas sobre la hierba. Todo empezó con lo que un niño compartió.",
       "image": "images/panes-y-peces/08-prepara-cinco-porciones.webp",
       "verse": {
         "text": "Los discípulos respondieron: —Pero no tenemos más que cinco panes y dos pescados.",
         "reference": "Mateo 14:17"
       },
       "interaction": {
-        "type": "COLLECT",
-        "count": 5,
-        "itemLabel": "porción de pan y pescado",
-        "itemImage": "images/panes-y-peces/item.webp"
+        "type": "COUNT",
+        "hint": "Antes de repartir, cuenta lo que el niño compartió",
+        "questions": [
+          {
+            "prompt": "¿Cuántos panes tenía el niño?",
+            "icon": "🍞",
+            "answer": 5,
+            "options": [
+              3,
+              5,
+              7
+            ]
+          },
+          {
+            "prompt": "¿Y cuántos peces?",
+            "icon": "🐟",
+            "answer": 2,
+            "options": [
+              1,
+              2,
+              4
+            ]
+          }
+        ],
+        "wrongResponse": "Casi. Recuerda lo que dijo Andrés: un niño tenía cinco panes y dos peces."
       }
     },
     {
@@ -85,15 +106,6 @@
       "verse": {
         "text": "Luego de ordenar que la gente se sentara sobre la hierba, Jesús tomó los cinco panes y los dos pescados, miró al cielo y dio gracias a Dios. Después partió los panes y se los dio a los discípulos, para que ellos los repartieran a la gente.",
         "reference": "Mateo 14:19"
-      },
-      "interaction": {
-        "type": "DELIVER",
-        "count": 5,
-        "itemLabel": "canasta de pan y pescado",
-        "itemImage": "images/panes-y-peces/item.webp",
-        "targetLabel": "Grupo",
-        "targetIcon": "👨‍👩‍👧",
-        "hint": "Arrastra la canasta a cada grupo"
       }
     },
     {
@@ -101,6 +113,14 @@
       "title": "¡Miles de personas comieron!",
       "text": "Todos comieron hasta quedar satisfechos. La Biblia cuenta que había unos cinco mil hombres, además de las mujeres y los niños.",
       "image": "images/panes-y-peces/10-todos-comieron.webp",
+      "interaction": {
+        "type": "CATCH",
+        "hint": "Mueve la canasta para recoger lo que sobró",
+        "count": 5,
+        "itemLabel": "porciones",
+        "itemImage": "images/panes-y-peces/item.webp",
+        "fallMillis": 2800
+      },
       "verse": {
         "text": "Los que comieron fueron como cinco mil hombres, además de las mujeres y los niños.",
         "reference": "Mateo 14:21"
@@ -125,6 +145,34 @@
         "correctOptionId": "doce",
         "response": "¡Muy bien! Los discípulos llenaron doce canastas con las sobras de panes y peces. ¡Jesús dio más que suficiente!",
         "incorrectResponse": "Esa no es la cantidad de canastas. Los discípulos llenaron canastas con los pedazos que sobraron (Mateo 14:20)."
+      }
+    },
+    {
+      "id": "recuerda-la-historia",
+      "title": "¿Recuerdas cómo pasó?",
+      "text": "Jesús usó lo poco que había para alimentar a muchos. Vamos a recordar lo que pasó.",
+      "image": "images/panes-y-peces/01-cover.webp",
+      "interaction": {
+        "type": "ORDER",
+        "hint": "Toca los dibujos en el orden en que pasaron",
+        "steps": [
+          {
+            "label": "Un niño comparte su comida",
+            "image": "images/panes-y-peces/05-un-nino-decidio-compartir.webp"
+          },
+          {
+            "label": "Jesús da gracias a Dios",
+            "image": "images/panes-y-peces/07-jesus-dio-gracias.webp"
+          },
+          {
+            "label": "Reparten el alimento",
+            "image": "images/panes-y-peces/09-reparte-el-alimento.webp"
+          },
+          {
+            "label": "Sobran doce canastas",
+            "image": "images/panes-y-peces/11-doce-canastas.webp"
+          }
+        ]
       }
     },
     {
